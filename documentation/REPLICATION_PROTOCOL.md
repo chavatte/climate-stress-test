@@ -7,17 +7,17 @@ This protocol defines a reproducible procedure for evaluating the stochastic beh
 ## Software
 
 - NetLogo: record the exact compatible version used for each release (designed for NetLogo 7.x).
-- Model release: Version 2.4.0.
+- Model release: Version 2.5.0 (calibrated 2026 defaults; v2.4.0 baseline via preset).
 - Operating system: record for each experiment when relevant.
 
 ## Baseline
 
-Use the baseline parameter set documented in `README.md` and `METHODOLOGY.md`.
+Use the calibrated 2026 parameter set documented in `README.md` and `METHODOLOGY.md` (or the v2.4.0 baseline via preset, stating which one was used).
 
 ## Single-run reproducibility test
 
-1. Open the Version 2.4.0 `.nlogox` model (`model/climate_stress_test_brazil_2026_2030.nlogox`).
-2. Confirm the baseline parameters.
+1. Open the Version 2.5.0 `.nlogox` model (`model/[Version_2_5-EN]_Climate_stress_Test_(Brasil-2026-2030).nlogox` or the PT-BR file). For a v2.4.0-baseline replication, click the `BASELINE v2.4.0` preset after opening.
+2. Confirm the parameters (calibrated 2026 defaults, or baseline if replicating v2.4.0).
 3. Run `setup`.
 4. Verify the seed initialization (`random-seed 20260916`).
 5. Run `run-to-2030`.
@@ -44,40 +44,38 @@ replication-test 3
 This procedure executes 30 independent 60-month runs (incrementing the seed sequentially: `20260916 + run-id`) and reports:
 
 - replication number / run ID;
-    
+
 - seed;
-    
+
 - final systemic risk (`SYSTEM_RISK`);
-    
+
 - peak systemic risk (`PEAK_RISK`);
-    
+
 - final average damage (`DAMAGE`);
-    
+
 - total cascade events (`CASCADE_EVENTS`);
-    
+
 - network mean degree (`NETWORK_MEAN_DEGREE`);
-    
+
 - network realized density (`NETWORK_DENSITY`).
-    
 
 ## Recommended statistical summary
 
 For each metric and scenario, report:
 
 - N;
-    
+
 - mean;
-    
+
 - median;
-    
+
 - standard deviation;
-    
+
 - minimum;
-    
+
 - maximum;
-    
+
 - selected uncertainty interval.
-    
 
 If comparisons are performed statistically, the analysis method and assumptions must be stated explicitly.
 

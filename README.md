@@ -5,39 +5,40 @@
                           \\\\\\\\\\\\\\\
 -------------,-|           |C>   // )\\\\|    .o88b. db   db  .d8b.  db    db  .d8b.  d888888b d888888b d88888b
            ,','|          /    || ,'/////|   d8P  Y8 88   88 d8' '8b 88    88 d8' '8b '~~88~~' '~~88~~' 88'  
----------,','  |         (,    ||   /////    8P      88ooo88 88ooo88 Y8    8P 88ooo88    88       88    88ooooo 
-         ||    |          \\  ||||//''''|    8b      88~~~88 88~~~88 '8b  d8' 88~~~88    88       88    88~~~~~ 
-         ||    |           |||||||     _|    Y8b  d8 88   88 88   88  '8bd8'  88   88    88       88    88.   
+---------,','  |         (,    ||   /////    8P      88ooo88 88ooo88 Y8    8P 88ooo88    88       88    88ooooo
+         ||    |          \\  ||||//''''|    8b      88~~~88 88~~~88 '8b  d8' 88~~~88    88       88    88~~~~~
+         ||    |           |||||||     _|    Y8b  d8 88   88 88   88  '8bd8'  88   88    88       88    88.
          ||    |______      ''''\____/ \      'Y88P' YP   YP YP   YP    YP    YP   YP    YP       YP    Y88888P
          ||    |     ,|         _/_____/ \
          ||  ,'    ,' |        /          |                 ___________________________________________
-         ||,'    ,'   |       |         \  |              / \                                           \ 
-_________|/    ,'     |      /           | |             |  |                                            | 
-_____________,'      ,',_____|      |    | |              \ |      chavatte@duck.com                     | 
-             |     ,','      |      |    | |                |                       chavatte.vercel.app  | 
+         ||,'    ,'   |       |         \  |              / \                                           \
+_________|/    ,'     |      /           | |             |  |                                            |
+_____________,'      ,',_____|      |    | |              \ |      chavatte@duck.com                     |
+             |     ,','      |      |    | |                |                   home.chavatte.dpdns.org  |
              |   ,','    ____|_____/    /  |                |    ________________________________________|___
              | ,','  __/ |             /   |                |  /                                            /
-_____________|','   ///_/-------------/   |                 \_/____________________________________________/ 
-              |===========,'                                                                                  
-			  
-
+_____________|','   ///_/-------------/   |                 \_/____________________________________________/
+              |===========,'
+     
 </pre>
 
 # CLIMATE STRESS TEST
 
-**Languages:** 🇺🇸 **English** · 🇧🇷 [Português](README.pt-BR.md) 
+**Languages:** 🇺🇸 **English** · 🇧🇷 [Português](README.pt-BR.md)
 
 ## Brazil 2026–2030
 
 ### Agent-Based Model for Exploratory Climate Risk Stress Testing
 
-> **Version 2.4.0 — Reproducibility and Numerical Verification**
+> **Version 2.5.0 — Calibrated with observed 2026 data**
+>
+> Calibration documented in Chavatte (2026), *From synthetic to real: calibrating the Climate Stress Test — Brazil 2026–2030 with observed 2026 data*, Zenodo, DOI [10.5281/zenodo.25293865](https://doi.org/10.5281/zenodo.25293865) (Além do Sensacionalismo — Part 7).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22836683.svg)](https://doi.org/10.5281/zenodo.22836683)  
 [![NetLogo](https://img.shields.io/badge/NetLogo-7.x-4E9F3D.svg)](https://ccl.northwestern.edu/netlogo/)  
 ![Model](https://img.shields.io/badge/Model-Agent--Based%20Model-2563EB.svg)  
-![Version](https://img.shields.io/badge/version-2.4.0-0f172a.svg)  
-[![Research](https://img.shields.io/badge/Research-Exploratory-7C3AED.svg)](https://chavatte.vercel.app/projects/climate-stress-test)  
+![Version](https://img.shields.io/badge/version-2.5.0-0f172a.svg)  
+[![Research](https://img.shields.io/badge/Research-Exploratory-7C3AED.svg)](https://home.chavatte.dpdns.org/projects/climate-stress-test)  
 ![Reproducibility](https://img.shields.io/badge/Reproducibility-Seed%20%2B%20Replications-059669.svg)
 
 ---
@@ -53,7 +54,7 @@ _____________|','   ///_/-------------/   |                 \_/_________________
 **Platform:** NetLogo 7.x  
 **Model Type:** Exploratory Agent-Based Model (ABM)  
 **Domain:** Climate Risk · Systemic Risk · Complex Networks · Resilience  
-**Version:** 2.4.0
+**Version:** 2.5.0
 
 ---
 
@@ -91,44 +92,42 @@ Each municipality is represented as an autonomous agent with heterogeneous chara
 ### Static attributes
 
 - Exposure
-    
+
 - Vulnerability
-    
+
 - Resilience
-    
+
 - Water sensitivity
-    
+
 - Agricultural sensitivity
-    
+
 - Urban sensitivity
-    
+
 - Heat sensitivity
-    
+
 - Regional classification
-    
 
 ### Dynamic variables
 
 - Hazard
-    
+
 - Water stress
-    
+
 - Agricultural impact
-    
+
 - Energy stress
-    
+
 - Economic impact
-    
+
 - Cascade load
-    
+
 - Local risk
-    
+
 - Damage
-    
+
 - Recovery capacity
-    
+
 - System status
-    
 
 The municipalities are **synthetic entities** and do not correspond to specific real-world Brazilian municipalities.
 
@@ -188,8 +187,8 @@ Then open the model file located in `model/`:
 Plaintext
 
 ```
-model/[Version_2_4-EN]_Climate_stress_Test_(Brasil-2026-2030).nlogox
-model/[Version_2_4-PT-BR]_Climate_stress_Test_(Brasil-2026-2030).nlogox
+model/[Version_2_5-EN]_Climate_stress_Test_(Brasil-2026-2030).nlogox
+model/[Version_2_5-PT-BR]_Climate_stress_Test_(Brasil-2026-2030).nlogox
 ```
 
 ## 3. Open the model in NetLogo
@@ -200,14 +199,16 @@ The main interface provides scenario controls, simulation controls, monitors, pl
 
 ## 4. Run the baseline experiment
 
-Start with the baseline parameters:
+Version 2.5.0 ships with the **calibrated 2026 defaults** (El Niño 90, deforestation 20). The v2.4.0 baseline (El Niño 55, deforestation 35) remains available via the `BASELINE v2.4.0` preset button; the `CALIBRATED 2026` preset restores the calibrated defaults.
+
+Calibrated 2026 parameters:
 
 |**Variable**|**Value**|
 |---|---|
 |Municipalities|100|
 |Warming pressure|60|
-|El Niño intensity|55|
-|Deforestation pressure|35|
+|El Niño intensity|90 (calibrated; baseline 55)|
+|Deforestation pressure|20 (calibrated; baseline 35)|
 |Urban pressure|55|
 |Adaptation investment|35|
 |Infrastructure resilience|45|
@@ -272,7 +273,7 @@ print-summary
 
 ## 6. Reproduce the baseline run
 
-Version 2.4.0 uses:
+Version 2.5.0 uses (unchanged since v2.4.0):
 
 Plaintext
 
@@ -283,13 +284,12 @@ random-seed 20260916
 The same:
 
 - model version;
-    
+
 - NetLogo version;
-    
+
 - parameter configuration; and
-    
+
 - random seed
-    
 
 should reproduce the same stochastic sequence.
 
@@ -357,9 +357,9 @@ replication-test 30
 
 A browser-based version of the model is also available:
 
-**Web Simulation:** [Climate Stress Test ![Português](https://flagcdn.com/24x18/br.png)](https://chavatte.vercel.app/html-projects/climate_stress_test/pt-br/index.html)
+**Web Simulation:** [Climate Stress Test ![Português](https://flagcdn.com/24x18/br.png)](https://home.chavatte.dpdns.org/html-projects/climate_stress_test/pt-br/index.html)
 
-**Web Simulation:** [Climate Stress Test ![English](https://flagcdn.com/24x18/us.png)](https://chavatte.vercel.app/html-projects/climate_stress_test/us/index.html)
+**Web Simulation:** [Climate Stress Test ![English](https://flagcdn.com/24x18/us.png)](https://home.chavatte.dpdns.org/html-projects/climate_stress_test/us/index.html)
 
 The browser version provides an accessible way to interact with the simulation without opening the NetLogo desktop application. For research-grade work, the released NetLogo model and its documented parameters should be treated as the primary research artifact.
 
@@ -371,7 +371,7 @@ The model combines heterogeneous municipal exposure, vulnerability, resilience, 
 
 The objective is not to forecast the future state of Brazil. Instead, the model functions as a **computational laboratory for stress testing**: controlled scenarios can be used to examine how changes in resilience, adaptation, network structure, and cascade sensitivity influence simulated systemic risk and damage.
 
-Version 2.4.0 introduces explicit reproducibility mechanisms (fixed seed), automated multi-scenario comparison (`compare-scenarios`), graph density diagnostics, and repeated stochastic replication testing (`replication-test`).
+Since v2.4.0, the model includes explicit reproducibility mechanisms (fixed seed), automated multi-scenario comparison (`compare-scenarios`), graph density diagnostics, and repeated stochastic replication testing (`replication-test`).
 
 > **Scientific scope:** The model is synthetic and exploratory. Its outputs should be interpreted as stress-test trajectories and hypothesis-exploration results rather than empirical forecasts.
 
@@ -496,13 +496,12 @@ Represents the modeled ability to absorb stress and contribute to recovery.
 Each municipality contains synthetic sensitivity parameters for:
 
 - Water
-    
+
 - Agriculture
-    
+
 - Urban systems
-    
+
 - Heat
-    
 
 ## 5.5 Dynamic state
 
@@ -536,7 +535,7 @@ The model combines four principal pressure components:
 
 Seasonality is modeled with an approximate amplitude of ±10%. A temporal drift of ~1.2%/year is applied.
 
-Version 2.4.0 reduces hazard saturation and moderates temporal amplification relative to earlier internal formulations.
+Since v2.4.0, the formulation reduces hazard saturation and moderates temporal amplification relative to earlier internal formulations.
 
 ## 6.2 Raw Local Risk
 
@@ -560,7 +559,7 @@ Net Risk = Raw Risk − Resilience Effect − Infrastructure Effect − Adaptati
 
 Damage incorporates local risk, economic impact, and cascade load.
 
-Recovery depends on the combined capacity of resilience, infrastructure, and adaptation. Version 2.4.0 uses a gradual recovery rate (0.020/month).
+Recovery depends on the combined capacity of resilience, infrastructure, and adaptation. Since v2.4.0, the model uses a gradual recovery rate (0.020/month).
 
 # 7. Cascade Mechanism
 
@@ -570,7 +569,7 @@ Cascade pressure depends on neighboring risk, network connectivity, and cascade 
 
 ### Cascade memory
 
-Version 2.4.0 maintains persistent cascade load memory that decays exponentially by 8% per month (`cascade-load * 0.92`) before incorporating new spillover.
+Since v2.4.0, the model maintains persistent cascade load memory that decays exponentially by 8% per month (`cascade-load * 0.92`) before incorporating new spillover.
 
 # 8. Scenarios
 
@@ -601,11 +600,10 @@ For statistical evaluation, `replication-test N` runs $N$ independent iterations
 # 10. Limitations
 
 - **Synthetic Municipalities:** Agents do not correspond to real Brazilian municipalities.
-    
+
 - **Abstract Topology:** Grid placement and dependencies are stylized.
-    
+
 - **Uncalibrated Parameters:** Inputs represent normalized scales (0–100), not absolute physical units.
-    
 
 > **Scientific interpretation:** The model should be interpreted as a stress-testing and hypothesis-exploration framework, not as an official climate forecast for Brazil.
 
@@ -613,7 +611,9 @@ For statistical evaluation, `replication-test N` runs $N$ independent iterations
 
 If you use, modify, analyze, or build upon this model, please cite the corresponding software release:
 
-**Chavatte, João Carlos. (2026). _Climate Stress Test — Brazil 2026–2030: An Exploratory Agent-Based Model for Systemic Climate Risk Stress Testing_. Version 2.4.0. Zenodo.**
+**Chavatte, João Carlos. (2026). *Climate Stress Test — Brazil 2026–2030: An Exploratory Agent-Based Model for Systemic Climate Risk Stress Testing*. Version 2.5.0. Zenodo.**
+
+Calibration article: **Chavatte, João Carlos. (2026). *From synthetic to real: calibrating the Climate Stress Test — Brazil 2026–2030 with observed 2026 data*. Zenodo. DOI: 10.5281/zenodo.25293865.**
 
 **DOI:** 10.5281/zenodo.22836683
 
@@ -622,9 +622,8 @@ A machine-readable citation record is provided in `CITATION.cff`.
 # 12. License
 
 - **Code:** MIT License (`LICENSE`)
-    
+
 - **Documentation:** Creative Commons Attribution 4.0 International (`LICENSE-DOCS`)
-    
 
 # Status
 
@@ -635,7 +634,7 @@ Plaintext
 ║  CLIMATE STRESS TEST                                 ║
 ║  BRAZIL 2026–2030                                    ║
 ║                                                      ║
-║  VERSION        : 2.4.0                              ║
+║  VERSION        : 2.5.0                              ║
 ║  MODEL          : AGENT-BASED                        ║
 ║  PLATFORM       : NETLOGO                            ║
 ║  HORIZON        : 60 MONTHS                          ║

@@ -36,7 +36,7 @@ Neighbor risk contributes to cascade pressure. Cascade load incorporates persist
 
 ### Stochasticity
 
-Synthetic initialization and network structure contain stochastic components. Version 2.4.0 provides fixed-seed reproducibility (`20260916`), automated scenario comparisons (`compare-scenarios`), and multi-run stochastic replications (`replication-test`).
+Synthetic initialization and network structure contain stochastic components. Since v2.4.0, the model provides fixed-seed reproducibility (`20260916`), automated scenario comparisons (`compare-scenarios`), and multi-run stochastic replications (`replication-test`).
 
 ### Observation
 

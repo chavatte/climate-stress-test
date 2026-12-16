@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this model, please cite the software release."
 title: "Climate Stress Test - Brazil 2026-2030"
-version: "2.4.0"
+version: "2.5.0"
 type: software
 authors:
   - family-names: Chavatte
     given-names: João Carlos
-    affiliation: "Independent Researcher"
+    affiliation: "Chavatte Security"
     orcid: "https://orcid.org/0009-0001-8432-4349"
-date-released: "2026-09-16"
+date-released: "2026-12-16"
 abstract: >
   Exploratory Agent-Based Model implemented in NetLogo to investigate
   systemic vulnerability and cascading interactions among synthetic
@@ -28,4 +28,15 @@ keywords:
   - reproducibility
 license: MIT
 repository-code: "https://github.com/chavatte/climate-stress-test"
-url: "https://chavatte.vercel.app/projects/climate-stress-test"
+url: "https://home.chavatte.dpdns.org/projects/climate-stress-test"
+doi: "10.5281/zenodo.22836683"
+references:
+  - type: article
+    authors:
+      - family-names: Chavatte
+        given-names: João Carlos
+        affiliation: "Chavatte Security"
+        orcid: "https://orcid.org/0009-0001-8432-4349"
+    title: "Do sintético ao real: calibrando o Climate Stress Test — Brazil 2026–2030 com os dados observados de 2026"
+    doi: "10.5281/zenodo.25293865"
+    year: 2026

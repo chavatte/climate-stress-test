@@ -3,7 +3,7 @@
 ## Model identification
 
 **Name:** Climate Stress Test — Brazil 2026–2030  
-**Version:** 2.4.0  
+**Version:** 2.5.0  
 **Model class:** Exploratory Agent-Based Model  
 **Implementation:** NetLogo  
 **Author:** João Carlos Chavatte
@@ -56,7 +56,8 @@ The `dependencies` relationship represents abstract inter-municipal dependencies
 
 It does **not** represent the actual Brazilian electricity grid, water network, supply chain, trade network, transportation network, or financial system.
 
-Version 2.4.0 explicitly measures and reports realized network structural metrics post-generation:
+Since v2.4.0, the model explicitly measures and reports realized network structural metrics post-generation:
+
 - `network-edge-count`: Total graph edges ($E$).
 - `network-mean-degree`: Average degree across agents ($2E / N$).
 - `network-realized-density`: Realized graph density ($E / [N(N-1)/2]$).
@@ -67,7 +68,7 @@ The model's risk and damage values are internal model constructs. They should be
 
 ## Reproducibility and Scenario Comparison
 
-Version 2.4.0 includes a fixed setup seed (`20260916`), an automated multi-scenario comparison routine (`compare-scenarios`), and a stochastic replication procedure (`replication-test`). The fixed seed supports reproducibility of a particular trajectory; repeated runs with independent seeds are required for statistical analysis.
+Since v2.4.0, the model includes a fixed setup seed (`20260916`), an automated multi-scenario comparison routine (`compare-scenarios`), and a stochastic replication procedure (`replication-test`). The fixed seed supports reproducibility of a particular trajectory; repeated runs with independent seeds are required for statistical analysis.
 
 ## Known limitations
 
@@ -93,3 +94,7 @@ Version 2.4.0 includes:
 10. higher cascade thresholds to reduce false positives;
 11. peak systemic-risk and peak-damage tracking;
 12. an automated multi-run replication procedure (`replication-test`).
+
+## Version 2.5.0 changes
+
+Version 2.5.0 calibrates the default parameters against observed 2026 data (El Niño intensity 55 → 90, deforestation pressure 35 → 20; baseline hazard 53.3 → 57.3), adds `CALIBRATED 2026` / `BASELINE v2.4.0` presets, harmonizes the PT-BR/EN interface and rewrites the Info tab in ODD structure. Model logic is unchanged from v2.4.0. Calibration documented in Chavatte (2026), *From synthetic to real*, Zenodo, DOI 10.5281/zenodo.25293865.

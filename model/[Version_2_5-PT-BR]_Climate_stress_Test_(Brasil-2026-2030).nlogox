@@ -6,7 +6,22 @@
 ; Exploratory Agent-Based Model (ABM)
 ; NetLogo 7.0.4
 ;
-; v2.1 — Formal Experiment Metrics / Reproducibility Logic
+; VERSION HISTORY
+;   v2.0   — Reproducibility and numerical verification
+;   v2.1   — Formal experiment metrics / reproducibility logic
+;   v2.4.0 — Archived release (DOI 10.5281/zenodo.22880430)
+;   v2.5.0 — Calibrated 2026 edition (Além do Sensacionalismo, Part 7)
+; Default hazard inputs calibrated against observed 2026 data:
+;   el-nino-intensity      55 -> 90  (NOAA/CPC RONI +2.15 C, Sep-Nov 2026;
+;                                     calibrated range 85-95)
+;   deforestation-pressure 35 -> 20  (INPE PRODES 2026 Amazon 3,335 km2,
+;                                     lowest since 1988; range 15-25)
+;   warming-pressure 60, urban-pressure 55: unchanged.
+; Composite hazard: 53.3 (v2.4.0 baseline) -> 57.3 (calibrated 2026).
+; preset-baseline-v240 restores the exact v2.4.0 defaults (archived at
+; DOI 10.5281/zenodo.22880430); preset-calibrated-2026 reapplies this
+; calibration. Scenario logic (FAIL OPEN / BALANCED / RESILIENT BY
+; DESIGN) is unchanged.
 ;
 ; IMPORTANT:
 ; This is an exploratory stress-testing model, NOT an official forecast.
@@ -1447,14 +1462,14 @@ to compare-scenarios
 
   print ""
   print "======================================================================"
-  print "                     SCENARIO COMPARISON"
+  print "          COMPARAÇÃO DE CENÁRIOS — CLIMATE STRESS TEST v2.5.0"
   print "======================================================================"
 
   print (word "Seed: " comparison-seed)
-  print "Simulation horizon: 60 months"
+  print "Horizonte de simulação: 60 meses"
   print ""
 
-  print "Scenario                 Final Risk   Peak Risk   Final Damage   Cascades"
+  print "Cenário                  Risco Final  Pico Risco  Dano Final     Cascatas"
   print "----------------------------------------------------------------------"
 
 
@@ -1552,12 +1567,12 @@ to compare-scenarios
 
   print ""
   print "----------------------------------------------------------------------"
-  print "CONTROLLED NETWORK STRUCTURE"
-  print (word "Network edges: "
+  print "ESTRUTURA DE REDE CONTROLADA"
+  print (word "Arestas da rede: "
              network-edge-count)
-  print (word "Network mean degree: "
+  print (word "Grau médio da rede: "
              precision network-mean-degree 2)
-  print (word "Network realized density: "
+  print (word "Densidade realizada da rede: "
              precision network-realized-density 4)
 
 
@@ -1566,21 +1581,21 @@ to compare-scenarios
   ; --------------------------------------------------------------------------
 
   print ""
-  print "CASCADE EVENT RATE"
+  print "TAXA DE EVENTOS EM CASCATA"
   print (word
            "FAIL OPEN: "
            precision (fail-cascades / 60) 2
-           " events/month")
+           " eventos/mês")
 
   print (word
            "BALANCED: "
            precision (balanced-cascades / 60) 2
-           " events/month")
+           " eventos/mês")
 
   print (word
            "RESILIENT BY DESIGN: "
            precision (resilient-cascades / 60) 2
-           " events/month")
+           " eventos/mês")
 
 
   ; --------------------------------------------------------------------------
@@ -1589,9 +1604,9 @@ to compare-scenarios
 
   print ""
   print "----------------------------------------------------------------------"
-  print "Comparison completed using the same experimental seed."
-  print "Values represent model outputs on normalized 0–100 scales."
-  print "No scenario is automatically classified as preferred."
+  print "Comparação concluída com a mesma seed experimental."
+  print "Valores são saídas do modelo em escalas normalizadas de 0–100."
+  print "Nenhum cenário é classificado automaticamente como preferido."
   print "======================================================================"
   print ""
 
@@ -1618,7 +1633,7 @@ to print-summary
 
   print (
     word
-      "=== CLIMATE STRESS TEST — "
+      "=== CLIMATE STRESS TEST v2.5.0 — "
       current-year
       " ==="
   )
@@ -1626,91 +1641,91 @@ to print-summary
 
   print (
     word
-      "Scenario: "
+      "Cenário: "
       scenario-mode
   )
 
 
   print (
     word
-      "Random seed: "
+      "Seed aleatória: "
       random-seed-value
   )
 
 
   print (
     word
-      "Ticks: "
+      "Ticks (meses): "
       ticks
   )
 
 
   print (
     word
-      "Systemic risk: "
+      "Risco sistêmico: "
       precision system-risk 2
   )
 
 
   print (
     word
-      "Peak systemic risk: "
+      "Pico de risco sistêmico: "
       precision peak-system-risk 2
   )
 
 
   print (
     word
-      "Water stress: "
+      "Estresse hídrico: "
       precision average-water-stress 2
   )
 
 
   print (
     word
-      "Agricultural impact: "
+      "Impacto agrícola: "
       precision average-agricultural-impact 2
   )
 
 
   print (
     word
-      "Energy stress: "
+      "Estresse energético: "
       precision average-energy-stress 2
   )
 
 
   print (
     word
-      "Economic impact: "
+      "Impacto econômico: "
       precision average-economic-impact 2
   )
 
 
   print (
     word
-      "Average damage: "
+      "Dano médio: "
       precision average-damage 2
   )
 
 
   print (
     word
-      "Peak average damage: "
+      "Pico de dano médio: "
       precision peak-average-damage 2
   )
 
 
   print (
     word
-      "Average recovery capacity: "
+      "Capacidade média de recuperação: "
       precision average-recovery-capacity 2
   )
 
 
   print (
     word
-      "Critical municipalities: "
+      "Municípios críticos: "
       critical-municipalities
   )
 
@@ -1718,7 +1733,7 @@ to print-summary
   ; Current simulation tick
   print (
     word
-      "Cascade events this tick: "
+      "Eventos em cascata neste tick: "
       cascade-events
   )
 
@@ -1726,14 +1741,14 @@ to print-summary
   ; Accumulated simulation total
   print (
     word
-      "Total cascade events: "
+      "Total de eventos em cascata: "
       total-cascade-events
   )
 
 
   print (
     word
-      "Total cascade load: "
+      "Carga total de cascata: "
       precision total-cascade-load 2
   )
 
@@ -1741,21 +1756,21 @@ to print-summary
   ; Actual generated network statistics
   print (
     word
-      "Network edges: "
+      "Arestas da rede: "
       network-edge-count
   )
 
 
   print (
     word
-      "Network mean degree: "
+      "Grau médio da rede: "
       precision network-mean-degree 2
   )
 
 
   print (
     word
-      "Network realized density: "
+      "Densidade realizada da rede: "
       precision network-realized-density 4
   )
 
@@ -1767,6 +1782,14 @@ end
 ; ============================================================================
 
 to replication-test [number-of-runs]
+
+  print ""
+  print "======================================================================"
+  print "     TESTE DE REPLICAÇÃO — CLIMATE STRESS TEST v2.5.0"
+  print "======================================================================"
+  print (word "Replicações: " number-of-runs
+              " | Horizonte: 60 meses | Seeds: 20260916 + índice")
+  print ""
 
   let run-id 1
 
@@ -1833,38 +1856,58 @@ to replication-test [number-of-runs]
   ]
 
 end
-  ]]></code>
+  
+; ============================================================================
+; PARAMETER PRESETS (v2.5.0)
+; ============================================================================
+
+to preset-baseline-v240
+  set warming-pressure 60
+  set el-nino-intensity 55
+  set deforestation-pressure 35
+  set urban-pressure 55
+  set adaptation-investment 35
+  set infrastructure-resilience 45
+  set network-density 6
+  set cascade-sensitivity 40
+  print "Preset aplicado (v2.5.0): baseline v2.4.0 (hazard 53,3). Execute NOVO EXPERIMENTO para reiniciar."
+end
+
+
+to preset-calibrated-2026
+  set warming-pressure 60
+  set el-nino-intensity 90
+  set deforestation-pressure 20
+  set urban-pressure 55
+  set adaptation-investment 35
+  set infrastructure-resilience 45
+  set network-density 6
+  set cascade-sensitivity 40
+  print "Preset aplicado (v2.5.0): Calibrado 2026 (hazard 57,3). Execute NOVO EXPERIMENTO para reiniciar."
+end
+]]></code>
   <widgets>
     <view x="395" wrappingAllowedX="true" y="95" frameRate="30.0" minPycor="-16" height="494" showTickCounter="true" patchSize="14.85" fontSize="10" wrappingAllowedY="true" width="494" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
-    <chooser x="20" y="20" height="60" variable="scenario-mode" current="1" width="295" display="scenario-mode">
+    <chooser x="20" y="20" height="60" variable="scenario-mode" current="1" width="290" display="scenario-mode">
       <choice type="string" value="FAIL OPEN"></choice>
       <choice type="string" value="BALANCED"></choice>
       <choice type="string" value="RESILIENT BY DESIGN"></choice>
     </chooser>
-    <button x="21" y="89" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="140" display="NOVO EXPERIMENTO">setup</button>
-    <button x="166" y="136" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="145" display="Executar 2026-2030">run-to-2030</button>
-    <button x="20" y="181" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="140" display="COMPARAR CENÁRIOS">compare-scenarios</button>
-    <button x="21" y="135" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="140" display="Executar 1 mês">go</button>
-    <button x="170" y="89" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="140" display="Executar ">go</button>
-    <slider x="20" step="1" y="235" max="500" width="290" display="num-municipalities" height="50" min="10" direction="Horizontal" default="100.0" variable="num-municipalities"></slider>
-    <slider x="20" step="1" y="688" max="100" width="290" display="cascade-sensitivity" height="50" min="0" direction="Horizontal" default="40.0" variable="cascade-sensitivity"></slider>
-    <slider x="20" step="1" y="629" max="10" width="290" display="network-density" height="50" min="0" direction="Horizontal" default="6.0" variable="network-density"></slider>
-    <slider x="20" step="1" y="573" max="100" width="290" display="infrastructure-resilience" height="50" min="0" direction="Horizontal" default="45.0" variable="infrastructure-resilience"></slider>
-    <slider x="20" step="1" y="516" max="100" width="290" display="adaptation-investment" height="50" min="0" direction="Horizontal" default="35.0" variable="adaptation-investment"></slider>
-    <slider x="20" step="1" y="459" max="100" width="290" display="urban-pressure" height="50" min="0" direction="Horizontal" default="55.0" variable="urban-pressure"></slider>
-    <slider x="20" step="1" y="402" max="100" width="290" display="deforestation-pressure" height="50" min="0" direction="Horizontal" default="35.0" variable="deforestation-pressure"></slider>
-    <slider x="20" step="1" y="346" max="100" width="290" display="el-nino-intensity" height="50" min="0" direction="Horizontal" default="55.0" variable="el-nino-intensity"></slider>
-    <slider x="20" step="1" y="292" max="100" width="290" display="warming-pressure" height="50" min="0" direction="Horizontal" default="60.0" variable="warming-pressure"></slider>
-    <button x="167" y="182" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="145" display="Imprimir Resumo">print-summary</button>
-    <monitor x="335" precision="17" y="600" height="60" fontSize="12" width="150" display="Ano Atual: ">current-year</monitor>
-    <monitor x="491" precision="17" y="600" height="60" fontSize="12" width="150" display="Risco Sistêmico: ">precision system-risk 2</monitor>
-    <monitor x="335" precision="17" y="667" height="60" fontSize="12" width="150" display="Eventos em Cascata: ">cascade-events</monitor>
-    <monitor x="492" precision="17" y="667" height="60" fontSize="12" width="150" display="Estresse Hídrico Médio: ">precision average-water-stress 2</monitor>
-    <monitor x="805" precision="17" y="600" height="60" fontSize="12" width="150" display="Pico de Risco: ">precision peak-system-risk 2</monitor>
-    <monitor x="807" precision="17" y="667" height="60" fontSize="12" width="150" display="Pico de Dano: ">precision peak-average-damage 2</monitor>
-    <monitor x="650" precision="17" y="668" height="60" fontSize="12" width="150" display="Impacto Agrícola Médio: ">precision average-agricultural-impact 2</monitor>
-    <monitor x="648" precision="17" y="601" height="60" fontSize="12" width="150" display="Municípios Críticos: ">critical-municipalities</monitor>
-    <button x="690" y="30" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="161" display=" EXECUTAR REPLICAÇÕES">replication-test replication-count</button>
+    <button x="20" y="86" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="NOVO EXPERIMENTO">setup</button>
+    <button x="168" y="132" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="EXECUTAR 2026–2030">run-to-2030</button>
+    <button x="20" y="178" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="COMPARAR CENÁRIOS">compare-scenarios</button>
+    <button x="20" y="132" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="EXECUTAR 1 MÊS">go</button>
+    <button x="168" y="86" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="142" display="EXECUTAR">go</button>
+    <button x="168" y="178" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="IMPRIMIR RESUMO">print-summary</button>
+    <monitor x="335" precision="17" y="600" height="60" fontSize="12" width="150" display="Ano Atual">current-year</monitor>
+    <monitor x="491" precision="17" y="600" height="60" fontSize="12" width="150" display="Risco Sistêmico">precision system-risk 2</monitor>
+    <monitor x="335" precision="17" y="666" height="60" fontSize="12" width="150" display="Eventos em Cascata">cascade-events</monitor>
+    <monitor x="491" precision="17" y="666" height="60" fontSize="12" width="150" display="Estresse Hídrico Médio">precision average-water-stress 2</monitor>
+    <monitor x="803" precision="17" y="600" height="60" fontSize="12" width="150" display="Pico de Risco">precision peak-system-risk 2</monitor>
+    <monitor x="803" precision="17" y="666" height="60" fontSize="12" width="150" display="Pico de Dano">precision peak-average-damage 2</monitor>
+    <monitor x="647" precision="17" y="666" height="60" fontSize="12" width="150" display="Impacto Agrícola Médio">precision average-agricultural-impact 2</monitor>
+    <monitor x="647" precision="17" y="600" height="60" fontSize="12" width="150" display="Municípios Críticos">critical-municipalities</monitor>
+    <button x="690" y="30" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="161" display="EXECUTAR REPLICAÇÕES">replication-test replication-count</button>
     <plot x="900" autoPlotX="true" yMax="100.0" autoPlotY="true" yAxis="Índice" y="335" xMin="0.0" height="250" legend="true" xMax="60.0" yMin="0.0" width="505" xAxis="Meses" display="Evolução Temporal do Risco e Danos">
       <setup></setup>
       <update></update>
@@ -1898,466 +1941,262 @@ end
       </pen>
     </plot>
     <slider x="415" step="10" y="20" max="100" width="255" display="replication-count" height="60" min="10" direction="Horizontal" default="30.0" variable="replication-count"></slider>
+    <button x="20" y="224" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="CALIBRADO 2026">preset-calibrated-2026</button>
+    <button x="168" y="224" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="142" display="BASELINE v2.4.0">preset-baseline-v240</button>
+    <slider x="20" step="1" y="270" max="500" width="290" display="num-municipalities" height="50" min="10" direction="Horizontal" default="100.0" variable="num-municipalities"></slider>
+    <slider x="20" step="1" y="718" max="100" width="290" display="cascade-sensitivity" height="50" min="0" direction="Horizontal" default="40.0" variable="cascade-sensitivity"></slider>
+    <slider x="20" step="1" y="662" max="10" width="290" display="network-density" height="50" min="0" direction="Horizontal" default="6.0" variable="network-density"></slider>
+    <slider x="20" step="1" y="606" max="100" width="290" display="infrastructure-resilience" height="50" min="0" direction="Horizontal" default="45.0" variable="infrastructure-resilience"></slider>
+    <slider x="20" step="1" y="550" max="100" width="290" display="adaptation-investment" height="50" min="0" direction="Horizontal" default="35.0" variable="adaptation-investment"></slider>
+    <slider x="20" step="1" y="494" max="100" width="290" display="urban-pressure" height="50" min="0" direction="Horizontal" default="55.0" variable="urban-pressure"></slider>
+    <slider x="20" step="1" y="438" max="100" width="290" display="deforestation-pressure" height="50" min="0" direction="Horizontal" default="20.0" variable="deforestation-pressure"></slider>
+    <slider x="20" step="1" y="382" max="100" width="290" display="el-nino-intensity" height="50" min="0" direction="Horizontal" default="90.0" variable="el-nino-intensity"></slider>
+    <slider x="20" step="1" y="326" max="100" width="290" display="warming-pressure" height="50" min="0" direction="Horizontal" default="60.0" variable="warming-pressure"></slider>
   </widgets>
   <info><![CDATA[
 # CLIMATE STRESS TEST — BRAZIL 2026–2030
 
-## Versão 2.0 — Reprodutibilidade e verificação numérica
+**Versão 2.5.0 (dezembro de 2026)** · Modelo baseado em agentes (ABM) exploratório · NetLogo 7.0.4
 
-Este modelo é um **Agent-Based Model (ABM) exploratório** destinado a testar hipóteses sobre vulnerabilidade sistêmica, estresse setorial e propagação de cascatas entre municípios abstratos.
+**Autor:** João Carlos Chavatte — Chavatte Security, São Carlos, SP, Brasil · ORCID [0009-0001-8432-4349](https://orcid.org/0009-0001-8432-4349)
 
-**Não é uma previsão oficial do clima brasileiro e não deve ser interpretado como tal.**
+**Como citar:** Chavatte, J. C. *Climate Stress Test — Brazil 2026–2030* (modelo baseado em agentes, NetLogo). Versão 2.4.0 arquivada no Zenodo, DOI [10.5281/zenodo.22880430](https://doi.org/10.5281/zenodo.22880430). A calibração da versão 2.5.0 é documentada na Parte 7 da série *Além do Sensacionalismo* (blog IAUniverse).
 
-### Principais mudanças da versão 2.0
+> **Aviso.** Este é um **teste de estresse exploratório**, não uma previsão. Os agentes são municípios sintéticos, a rede de dependências é gerada aleatoriamente e os indicadores são índices normalizados de 0 a 100, sem unidade física. Os resultados servem para testar hipóteses sobre vulnerabilidade sistêmica e propagação de cascatas sob premissas explícitas — nunca como previsão climática, hidrológica ou socioeconômica do Brasil.
 
-- Inclusão de `random-seed` para resultados reproduzíveis.
-- Redução da saturação do `hazard`.
-- Redução da amplitude da sazonalidade.
-- Redução do crescimento temporal artificial.
-- Distribuições iniciais sintéticas mais estreitas.
-- Redução do ganho mensal de adaptação e infraestrutura.
-- Recuperação mais gradual.
-- Memória de cascata com decaimento.
-- Limiares de cascata ligeiramente mais altos.
-- Inclusão de pico de risco e pico de dano.
-- Inclusão de procedimento `replication-test`.
-
-### Parâmetros baseline
-
-| Variável | Baseline |
-|---|---:|
-| Municípios | 100 |
-| Warming pressure | 60 |
-| El Niño intensity | 55 |
-| Deforestation pressure | 35 |
-| Urban pressure | 55 |
-| Adaptation investment | 35 |
-| Infrastructure resilience | 45 |
-| Network density | 6 |
-| Cascade sensitivity | 40 |
-
-Os valores `0–100` são **escalas normalizadas do modelo**. Não representam diretamente °C, percentuais observados, probabilidade estatística ou índices climáticos oficiais.
-
-## Reprodutibilidade
-
-O `setup` utiliza:
-
-`random-seed 20260916`
-
-Assim, com os mesmos parâmetros e mesma versão do NetLogo, a sequência estocástica do modelo pode ser reproduzida.
-
-Para replicações independentes:
-
-`replication-test 30`
-
-O procedimento executa 30 corridas com seeds diferentes e imprime no Command Center:
-
-- seed;
-- risco sistêmico final;
-- pico de risco sistêmico;
-- dano médio final.
-
-Isso permite avaliar sensibilidade à aleatoriedade.
-
-## Escalas
-
-- 1 tick = 1 mês.
-- 60 ticks = 5 anos.
-- Horizonte experimental = 2026–2030.
-- Espaço = grade 2D abstrata com cinco faixas regionais.
-- Municípios = agentes sintéticos.
-
-## Estrutura
-
-### Agentes
-
-Cada município possui:
-
-- exposição;
-- vulnerabilidade;
-- resiliência;
-- sensibilidade hídrica;
-- sensibilidade agrícola;
-- sensibilidade urbana;
-- sensibilidade ao calor;
-- hazard;
-- estresse hídrico;
-- impacto agrícola;
-- estresse energético;
-- impacto econômico;
-- carga de cascata;
-- risco local;
-- dano;
-- capacidade de recuperação.
-
-### Rede
-
-`dependencies` representa dependências intermunicipais abstratas.
-
-A rede não representa o mapa real de fluxos comerciais, elétricos ou hídricos. Uma futura versão empírica deverá usar dados direcionais observados.
-
-## Formulação
-
-### Hazard
-
-Os pesos atuais são:
-
-- aquecimento: 0,45
-- El Niño: 0,20
-- desmatamento: 0,20
-- pressão urbana: 0,15
-
-A sazonalidade varia aproximadamente ±10%.
-
-O crescimento temporal imposto pelo modelo é pequeno e serve apenas como tendência experimental.
-
-### Risco local
-
-`RawRisk = Hazard × Exposure × Vulnerability / 10000`
-
-O risco líquido é reduzido por:
-
-- resiliência;
-- infraestrutura efetiva;
-- adaptação efetiva.
-
-### Cascatas
-
-O spillover depende de:
-
-- risco médio dos vizinhos;
-- densidade de rede;
-- sensibilidade de cascata.
-
-A carga de cascata apresenta memória e decai a cada tick, em vez de somente acumular.
-
-### Dano e recuperação
-
-O dano combina:
-
-- risco local;
-- impacto econômico;
-- carga de cascata.
-
-A recuperação depende da capacidade combinada de:
-
-- resiliência;
-- infraestrutura;
-- adaptação.
-
-## Verificação recomendada
-
-Uma análise robusta deve executar múltiplas replicações do mesmo experimento.
-
-Exemplo:
-
-`replication-test 30`
-
-Para comparação de cenários, mantenha constantes:
-
-- número de municípios;
-- seed inicial;
-- pressões climáticas;
-- densidade de rede.
-
-Altere somente o cenário ou uma variável de interesse.
-
-Uma forma adequada de apresentar resultados é:
-
-- média;
-- mediana;
-- desvio-padrão;
-- mínimo/máximo;
-- intervalo entre replicações.
-
-Não trate uma única execução como evidência estatística.
-
-## Extensão para calibração empírica
-
-A próxima evolução metodológica seria substituir parâmetros sintéticos por dados observacionais.
-
-Possíveis fontes incluem dados municipais do IBGE, dados climáticos e de monitoramento do INPE/CPTEC, ANA, MapBiomas e outras bases oficiais ou acadêmicas.
-
-A integração deverá preservar separadamente:
-
-1. dado observado;
-2. transformação/normalização;
-3. parâmetro do modelo;
-4. hipótese causal.
-
-## Interpretação
-
-O modelo é adequado para perguntas como:
-
-> "Sob determinadas hipóteses, como mudanças na infraestrutura, adaptação e conectividade alteram a dinâmica sistêmica?"
-
-Ele não é adequado, em sua forma atual, para perguntas como:
-
-> "Qual será exatamente o risco de um determinado município em 2030?"
-
-Para responder à segunda pergunta seria necessária calibração municipal, dados históricos, séries temporais, validação fora da amostra e incerteza estatística.
-
-## Controles
-
-- `setup`: cria os agentes e a rede.
-- `go`: avança um mês.
-- `stop`: interrompe a execução.
-- `run-to-2030`: executa 60 meses.
-- `scenario-fail-open`: adaptação e infraestrutura com eficiência de 55%.
-- `scenario-balanced`: eficiência nominal.
-- `scenario-resilient`: eficiência de até 130%.
-- `print-summary`: imprime as métricas.
-- `replication-test N`: executa N replicações.
-
-## Estados visuais
-
-- verde = STABLE
-- amarelo = WARNING
-- laranja = HIGH
-- vermelho = CRITICAL
-
-## Limitações importantes
-
-Este modelo ainda utiliza:
-
-- municípios sintéticos;
-- espacialização abstrata;
-- rede aleatória;
-- sensibilidades artificiais;
-- parâmetros não calibrados empiricamente;
-- hazard normalizado.
-
-Portanto, os resultados devem ser apresentados como **stress tests e exploração de hipóteses**, e não como previsão climática ou previsão socioeconômica do Brasil.
-
-## Próxima versão recomendada
-
-A versão 3.x pode incorporar:
-
-- GIS municipal real;
-- dados históricos;
-- séries mensais observadas;
-- rede direcionada;
-- calibração por região;
-- análise Monte Carlo;
-- intervalos de incerteza;
-- validação contra eventos históricos;
-- métricas de erro e ajuste;
-- exportação CSV.
-
-
+Esta documentação segue o protocolo **ODD** (Overview, Design concepts, Details; Grimm et al. 2006, 2010).
 
 ---
 
-## VISÃO GERAL DO PROCESSO
+## 1. Propósito e padrões
 
-Em cada tick (um mês), o modelo executa a seguinte sequência:
+O modelo investiga como pressões climáticas normalizadas (aquecimento, El Niño, desmatamento e pressão urbana) se combinam com exposição, vulnerabilidade e capacidade de adaptação de municípios sintéticos para produzir risco local, impactos setoriais (água, agricultura, energia e economia), dano acumulado e eventos em cascata propagados por uma rede de dependências intermunicipais.
 
-1. `configure-scenario` — aplica a efetividade do cenário selecionado.
-2. `update-local-hazard` — calcula a pressão climática local.
-3. `calculate-local-risk` — calcula o risco local líquido.
-4. `update-sector-impacts` — atualiza água, agricultura, energia e economia.
-5. `propagate-cascades` — propaga risco pela rede e verifica gatilhos intersetoriais.
-6. `apply-adaptation` — aplica ganhos mensais de adaptação e infraestrutura.
-7. `apply-recovery` — acumula dano e aplica recuperação.
-8. `calculate-all-metrics` — atualiza os indicadores globais.
-9. `update-visuals` — atualiza agentes, links e ambiente.
+Perguntas típicas: como a efetividade da adaptação e da infraestrutura altera a trajetória do risco sistêmico entre 2026 e 2030? Em que condições gatilhos intersetoriais disparam cascatas? Quanto a conectividade da rede amplifica o risco local?
 
-## EQUAÇÕES PRINCIPAIS
+Os padrões de interesse são qualitativos e comparativos: ordenação entre cenários sob a mesma seed, picos de risco e de dano, número de municípios críticos e taxa de eventos em cascata. Nenhum padrão é ajustado a uma série histórica municipal; a calibração da v2.5.0 ancora apenas dois parâmetros de entrada em observações de 2026 (Seção 6).
 
-### Hazard
+## 2. Entidades, variáveis de estado e escalas
 
-Os pesos vigentes da versão atual são:
+**Agentes.** Uma única breed, `municipalities`. Cada município possui:
 
-- aquecimento: **0,45**
-- El Niño: **0,20**
-- desmatamento: **0,20**
-- pressão urbana: **0,15**
+- `region` — uma das cinco regiões estilizadas (North, Northeast, Midwest, Southeast, South), atribuída pela faixa de coordenada x em que o agente é criado (ver Seção 5). As faixas são abstratas e não reproduzem a geografia real.
+- Características estáticas sorteadas na inicialização: `exposure`, `vulnerability`, `resilience` e quatro sensibilidades setoriais (`water-sensitivity`, `agriculture-sensitivity`, `urban-sensitivity`, `heat-sensitivity`), todas em escala 0–100.
+- Variáveis dinâmicas: `hazard`, `water-stress`, `agricultural-impact`, `energy-stress`, `economic-impact`, `cascade-load`, `local-risk`, `damage`, `recovery-capacity` (0–100) e `status` (STABLE, WARNING, HIGH ou CRITICAL).
 
-A formulação simplificada é:
+**Rede.** Links não direcionados da breed `dependencies`, gerados aleatoriamente na inicialização (Seção 5). Cada link guarda `dependency-weight` (0,30–1,00), atualmente **registrado mas não utilizado** no cálculo de propagação, que usa a média não ponderada do risco dos vizinhos.
 
-`Base = 0.45 × Warming + 0.20 × ElNiño + 0.20 × Deforestation + 0.15 × Urban`
+**Variáveis globais.** Médias sistêmicas (`system-risk`, estresses setoriais médios, `average-damage`, `average-recovery-capacity`), picos (`peak-system-risk`, `peak-average-damage`), `critical-municipalities`, contadores de cascata do tick e acumulados (`cascade-events`, `total-cascade-events`, `total-cascade-load`), tempo (`current-year`, `current-month`), proteção efetiva do cenário (`effective-adaptation`, `effective-infrastructure`), seed (`random-seed-value`) e métricas observadas da rede (`network-edge-count`, `network-mean-degree`, `network-realized-density`).
 
-Depois são aplicados fator regional, tendência temporal, sazonalidade e variabilidade aleatória, com limitação final entre `0` e `100`.
+**Escalas.** Mundo de 33 × 33 patches (pxcor e pycor de −16 a 16, com wrapping). **1 tick = 1 mês; 60 ticks = janeiro de 2026 a dezembro de 2030.** O número de municípios é configurável (10–500, padrão 100). Todos os indicadores são índices normalizados de 0 a 100.
 
-### Risco local
+## 3. Visão geral do processo e escalonamento
 
-`RawRisk = Hazard × Exposure × Vulnerability / 10000`
+`setup` chama `setup-with-seed 20260916`: fixa a seed, zera as métricas, aplica o cenário (`configure-scenario`), cria os agentes, gera a rede e calcula as métricas iniciais.
 
-`LocalRisk = RawRisk − 0.35 × Resilience − 0.20 × Infrastructure − 0.15 × Adaptation`
+A cada tick, `go` executa, nesta ordem:
 
-O risco final é limitado entre `0` e `100`.
+1. Interrompe se `ticks >= 60`; atualiza `current-year` e `current-month`.
+2. `configure-scenario` — recalcula adaptação e infraestrutura efetivas a partir do cenário selecionado (Seção 8).
+3. Para cada município (ordem aleatória do `ask`): `update-local-hazard`, `calculate-local-risk`, `update-sector-impacts`.
+4. `propagate-cascades` — spillover pela rede, gatilhos intersetoriais e contribuição da carga de cascata ao risco local.
+5. `apply-adaptation` — ganhos mensais de resiliência e mitigação de dano, cascata e risco.
+6. `apply-recovery` — acumulação de dano, recuperação e classificação de `status`.
+7. `calculate-network-metrics` e `calculate-all-metrics` — indicadores globais e picos.
+8. `tick`.
 
-### Cascata
+`run-to-2030` executa `setup` seguido de 60 ticks. Não há atualização visual por estado: a cor e a forma dos agentes são as padrão do NetLogo; `status` é estado interno do modelo, não classificação do mundo real.
 
-`Spillover = (NeighborRisk × NetworkDensity × 0.01) × (CascadeSensitivity × 0.01)`
+## 4. Conceitos de desenho
 
-A carga de cascata possui memória com decaimento aproximado de `8%` por mês antes da nova entrada de spillover.
+- **Emergência.** Risco sistêmico, dano médio, municípios críticos e eventos em cascata emergem das regras locais e da topologia da rede; nenhum deles é imposto por uma equação agregada.
+- **Adaptação.** A resiliência de cada município cresce mensalmente em função da adaptação efetiva do cenário; dano, carga de cascata e risco local são mitigados pelos ganhos de adaptação e infraestrutura (Seção 7.5). Os agentes não aprendem nem alteram investimentos: a adaptação é um parâmetro de cenário, não uma decisão do agente.
+- **Percepção (sensing).** Cada município "percebe" apenas o risco local médio dos seus vizinhos de rede, usado no spillover de cascata.
+- **Interação.** Direta, via links de dependência (spillover), e indireta, via gatilhos intersetoriais dentro do próprio agente (água–agricultura, agricultura–energia, hazard–pressão urbana).
+- **Estocasticidade.** Posições e características iniciais, topologia e pesos da rede e um ruído mensal uniforme de ±2 no hazard. Com a mesma seed, parâmetros e versão do NetLogo, a trajetória é reproduzível.
+- **Observação.** Monitores e dois gráficos na interface; `print-summary`, `compare-scenarios` e `replication-test` imprimem no Command Center; reporters `metric-*` expõem seed, cascatas e estrutura da rede para BehaviorSpace e execução automatizada.
 
-### Dano
+## 5. Inicialização
 
-`IncomingDamage = 0.55 × LocalRisk + 0.20 × EconomicImpact + 0.25 × CascadeLoad`
+A seed padrão é **20260916**. Os agentes são criados em posições uniformes aleatórias; a região é definida pela faixa de `xcor`: North (x < −12), Northeast (−12 ≤ x < −4), Midwest (−4 ≤ x < 4), Southeast (4 ≤ x < 12) e South (x ≥ 12).
 
-`Recovery = 0.020 × RecoveryCapacity`
+Distribuições iniciais (uniformes discretas, antes dos ajustes regionais):
 
-`Damage(t) = Damage(t−1) + 0.35 × IncomingDamage − Recovery`
+| Variável | Distribuição |
+|---|---|
+| `exposure`, `vulnerability` | 40–80 |
+| `resilience` | 35–75 |
+| `water-sensitivity`, `agriculture-sensitivity`, `heat-sensitivity` | 40–80 |
+| `urban-sensitivity` | 35–80 |
 
-## O QUE É IMPORTANTE OBSERVAR
+Ajustes regionais estilizados (com teto 100): North +5 em sensibilidade hídrica e vulnerabilidade; Northeast +15 hídrica e +10 agrícola; Midwest +15 agrícola; Southeast +15 urbana, +10 calor e +10 exposição; South +5 exposição. Todas as variáveis dinâmicas começam em 0 e `status` em STABLE.
 
-### Pontos de inflexão
+**Rede.** Cada município tenta criar `max(1, round(network-density / 2))` links com outros municípios sorteados, sem auto-link e sem duplicar link existente (padrão: densidade 6 → 3 tentativas por agente). O grau médio e a densidade realizados são medidos após a geração e diferem do parâmetro de controle: grau médio = 2E/N e densidade realizada = E / [N(N−1)/2].
 
-Observe se o risco cresce de forma não linear quando vários fatores se combinam, especialmente hazard elevado, vulnerabilidade, conectividade da rede e sensibilidade a cascatas. Esse comportamento é uma propriedade emergente do modelo e não deve ser interpretado automaticamente como um ponto de não retorno real.
+## 6. Dados de entrada e calibração 2026
 
-### Diferenças regionais
+Não há dados externos lidos em tempo de execução: todas as entradas são os sliders da interface. A v2.5.0 calibra os defaults de dois parâmetros contra observações de 2026, conforme a Parte 7 da série *Além do Sensacionalismo* ("Do sintético ao real"):
 
-O modelo aplica fatores estilizados às cinco regiões para produzir heterogeneidade espacial. O objetivo é investigar diferenças de comportamento entre agentes, não reproduzir diretamente os limites ou indicadores reais de cada região.
+| Parâmetro | Baseline v2.4.0 | Calibrado v2.5.0 | Âncora observada |
+|---|---:|---:|---|
+| Pressão de aquecimento | 60 | 60 | Sem alteração |
+| Intensidade do El Niño | 55 | **90** (faixa 85–95) | NOAA/CPC: RONI +2,15 °C em set–nov/2026, evento muito forte |
+| Pressão de desmatamento | 35 | **20** (faixa 15–25) | INPE PRODES 2026: Amazônia 3.335 km² (−41,8%), menor taxa desde 1988 |
+| Pressão urbana | 55 | 55 | Sem alteração (IBGE: urbanização de 87,4%, Censo 2022) |
+| Investimento em adaptação | 35 | 35 | Não calibrado: uniforme; índice municipal (AdaptaBrasil) é trabalho futuro |
+| Resiliência de infraestrutura | 45 | 45 | Não calibrado |
+| Densidade da rede | 6 | 6 | Não calibrado: rede sintética |
+| Sensibilidade a cascatas | 40 | 40 | Não calibrado: limiares empíricos propostos na Parte 7 (faixas operacionais do Cantareira/ANA; área agropecuária afetada ≥40% e >80%, CEMADEN) ainda não incorporados como regra |
 
-### Cascatas
+O índice composto de perigo (pesos na Seção 7.1) passa de **53,3 (baseline) para 57,3 (calibrado)**: o baseline subestimava o El Niño e superestimava o desmatamento, e os dois erros se compensavam parcialmente. Os botões **CALIBRADO 2026** e **BASELINE v2.4.0** alternam entre os dois conjuntos; após aplicar um preset, execute **NOVO EXPERIMENTO**. Sensibilidades dos agentes, fatores regionais e limiares de cascata permanecem hipóteses estilizadas, sem âncora observacional.
 
-A combinação de alta `network-density` com alta `cascade-sensitivity` aumenta o potencial de propagação do risco entre municípios conectados.
+## 7. Submodelos
 
-## EXPERIMENTOS SUGERIDOS
+Todas as variáveis dinâmicas são limitadas ao intervalo 0–100 após o cálculo.
 
-### Comparação entre cenários
+### 7.1 Hazard local
 
-Mantenha os sliders climáticos constantes e execute:
+```
+pressão-base = 0,45·aquecimento + 0,20·El Niño·fator-El Niño-regional
+             + 0,20·desmatamento + 0,15·pressão urbana
+hazard = clamp(pressão-base · fator-regional · carga-mensal · sazonalidade + ruído)
+```
 
-- `FAIL OPEN`
-- `BALANCED`
-- `RESILIENT BY DESIGN`
+- Fatores regionais (geral / El Niño): North 1,05/1,10; Northeast 1,08/1,15; Midwest 1,03/1,05; Southeast 1,04/0,95; South 1,02/1,05.
+- Carga mensal: `1 + ticks·(0,012/12)`, deriva de ≈1,2% ao ano.
+- Sazonalidade: `1 + 0,10·sin(ticks·30°)`, amplitude de ±10% com período de 12 meses.
+- Ruído: uniforme em [−2, +2).
 
-Compare risco final, pico de risco, dano final, pico de dano, municípios críticos e carga de cascata.
+### 7.2 Risco local
 
-### Teste de estresse climático
+```
+risco-bruto = hazard · exposure · vulnerability / 10000
+local-risk  = clamp(risco-bruto − 0,35·resilience
+                    − 0,20·infraestrutura-efetiva − 0,15·adaptação-efetiva)
+```
 
-Eleve `warming-pressure` e `el-nino-intensity` e reduza a capacidade de adaptação. O objetivo é observar como a estrutura do modelo reage à intensificação controlada dos inputs.
+Na etapa de cascatas, `local-risk` recebe ainda `+ 0,25·cascade-load`; na adaptação, é reduzido pelos ganhos mensais (Seção 7.5).
 
-### Isolamento versus integração
+### 7.3 Impactos setoriais
 
-Compare `network-density = 1` com `network-density = 10`, mantendo os demais parâmetros constantes.
+```
+pressão-ambiental = 0,60·desmatamento + 0,40·pressão urbana
+pressão-de-calor  = 0,70·aquecimento + 0,20·El Niño + 0,10·pressão urbana
+water-stress          = 0,55·hazard + 0,25·sens.-hídrica + 0,20·pressão-ambiental − 0,18·adaptação-efetiva
+agricultural-impact   = 0,50·water-stress + 0,25·pressão-de-calor + 0,25·sens.-agrícola − 0,12·adaptação-efetiva
+energy-stress         = 0,45·water-stress + 0,25·pressão-de-calor + 0,20·sens.-urbana
+                        + 0,10·pressão urbana − 0,15·infraestrutura-efetiva
+economic-impact       = 0,35·agricultural-impact + 0,30·energy-stress
+                        + 0,15·water-stress + 0,20·local-risk
+recovery-capacity     = min(100, 0,40·resilience + 0,30·infraestrutura-efetiva + 0,30·adaptação-efetiva)
+```
 
-### Robustez estocástica
+A cadeia água → agricultura → energia → economia implementa, de forma estilizada, o nexo Água–Energia–Alimentos.
 
-Use `replication-test 30` para verificar quanto os resultados variam entre diferentes seeds.
+### 7.4 Cascatas
 
-## COMO INTERPRETAR A SAÍDA
+Para municípios com vizinhos de rede:
 
-`system-risk` representa a média do risco local dos agentes.
+```
+spillover    = risco-médio-dos-vizinhos · network-density · 0,01
+               · cascade-sensitivity · 0,01
+cascade-load = clamp(0,92·cascade-load-anterior + spillover)
+```
 
-`critical-municipalities` conta municípios com `local-risk >= 75` ou `damage >= 75`.
+A memória de cascata decai 8% ao mês antes da nova entrada; municípios sem vizinhos não atualizam `cascade-load` nesta etapa. Três gatilhos intersetoriais somam carga e incrementam os contadores de eventos:
 
-`cascade-events` contabiliza ativações dos gatilhos de cascata no tick atual; não representa número de desastres reais.
+| Gatilho | Condição | Incremento |
+|---|---|---:|
+| Água + agricultura | `water-stress > 70` e `agricultural-impact > 65` | +7 |
+| Agricultura + energia | `agricultural-impact > 70` e `energy-stress > 65` | +6 |
+| Hazard + pressão urbana | `hazard > 75` e `urban-pressure > 70` | +5 |
 
-`peak-system-risk` e `peak-average-damage` registram os maiores valores observados durante a execução corrente.
+`cascade-events` conta ativações no tick atual; `total-cascade-events` é o acumulado da execução. São ativações de regra do modelo, não desastres reais.
 
-Nenhum desses indicadores deve ser lido como probabilidade observada ou previsão oficial.
+### 7.5 Adaptação, dano e recuperação
 
-## CONTROLES E VISUALIZAÇÕES
+```
+ganho-adaptação     = adaptação-efetiva · 0,020
+ganho-infraestrutura = infraestrutura-efetiva · 0,015
+resilience   = min(100, resilience + ganho-adaptação)
+damage       = max(0, damage − ganho-adaptação − ganho-infraestrutura)
+cascade-load = max(0, cascade-load − 0,60·ganho-adaptação)
+local-risk   = max(0, local-risk − ganho-adaptação − ganho-infraestrutura)
+```
 
-### Botões
+```
+dano-entrante = 0,55·local-risk + 0,20·economic-impact + 0,25·cascade-load
+recuperação   = recovery-capacity · 0,020
+damage        = clamp(damage + 0,35·dano-entrante − recuperação)
+```
 
-- `setup` — inicializa o experimento.
-- `go` / `stop` — inicia ou interrompe a simulação mensal.
-- `run-to-2030` — executa os 60 meses.
-- `scenario-fail-open` — ativa FAIL OPEN.
-- `scenario-balanced` — ativa BALANCED.
-- `scenario-resilient` — ativa RESILIENT BY DESIGN.
-- `print-summary` — envia as métricas atuais ao Command Center.
+**Status:** STABLE se risco e dano < 25; WARNING se ambos < 50; HIGH se ambos < 75; CRITICAL caso contrário. **Município crítico** (métrica global): `local-risk ≥ 75` ou `damage ≥ 75`.
 
-### Sliders
+## 8. Cenários
 
-- `num-municipalities`: 10–500.
-- `warming-pressure`: 0–100.
-- `el-nino-intensity`: 0–100.
-- `deforestation-pressure`: 0–100.
-- `urban-pressure`: 0–100.
-- `adaptation-investment`: 0–100.
-- `infrastructure-resilience`: 0–100.
-- `network-density`: 0–10.
-- `cascade-sensitivity`: 0–100.
+O seletor **scenario-mode** (cenário) escala adaptação e infraestrutura efetivas a cada tick; nenhum outro parâmetro é alterado pelo cenário:
 
-### Monitores
+| Cenário | Fator | Leitura |
+|---|---:|---|
+| FAIL OPEN | ×0,55 | Proteção degradada: o sistema falha aberto |
+| BALANCED | ×1,00 | Efetividade nominal (padrão ao abrir o modelo) |
+| RESILIENT BY DESIGN | ×1,30, teto 100 | Proteção reforçada por desenho |
 
-A interface acompanha ano, risco sistêmico, municípios críticos, eventos em cascata, estresse hídrico, impacto agrícola, pico de risco e pico de dano.
+Os procedimentos `scenario-fail-open`, `scenario-balanced` e `scenario-resilient` (Command Center) inicializam cada cenário com a seed 20260916.
 
-### Gráficos
+## 9. Guia da interface
 
-**Evolução Temporal do Risco e Danos:** compara risco sistêmico e dano médio.
+**Botões:** NOVO EXPERIMENTO (`setup`, seed fixa); EXECUTAR (contínuo, alterna para parar); EXECUTAR 1 MÊS (`go`); EXECUTAR 2026–2030 (`run-to-2030`); COMPARAR CENÁRIOS (`compare-scenarios`); IMPRIMIR RESUMO (`print-summary`); EXECUTAR REPLICAÇÕES (`replication-test` com o slider de replicações); PRESET CALIBRADO 2026 e PRESET BASELINE v2.4.0 (Seção 6).
 
-**Estresse Setorial Cruzado:** compara água, agricultura, energia e economia.
+**Sliders** (nome na interface = variável do código, como exige o NetLogo; faixa · padrão v2.5.0): `num-municipalities` (municípios) 10–500 · 100; `warming-pressure` (pressão de aquecimento) 0–100 · 60; `el-nino-intensity` (intensidade do El Niño) 0–100 · 90; `deforestation-pressure` (pressão de desmatamento) 0–100 · 20; `urban-pressure` (pressão urbana) 0–100 · 55; `adaptation-investment` (investimento em adaptação) 0–100 · 35; `infrastructure-resilience` (resiliência de infraestrutura) 0–100 · 45; `network-density` (densidade da rede) 0–10 · 6; `cascade-sensitivity` (sensibilidade a cascatas) 0–100 · 40; `replication-count` (nº de replicações) 10–100 (passo 10) · 30. Alterar sliders de pressão durante a execução afeta os ticks seguintes; número de municípios e rede só mudam em um novo `setup`.
 
-## REPRODUTIBILIDADE E VERIFICAÇÃO
+**Monitores:** Ano Atual, Risco Sistêmico, Municípios Críticos, Eventos em Cascata (tick atual), Estresse Hídrico Médio, Impacto Agrícola Médio, Pico de Risco e Pico de Dano.
 
-O modelo usa uma seed inicial fixa (`20260916`) no `setup`, permitindo reproduzir uma execução específica com os mesmos parâmetros e ambiente computacional.
+**Gráficos:** *Evolução Temporal do Risco e Danos* (risco sistêmico e dano médio por mês) e *Estresse Setorial Cruzado* (água, agricultura, energia e economia).
 
-Para análise de robustez, `replication-test N` altera a seed entre corridas e imprime resultados resumidos no Command Center.
+## 10. Experimentos e reprodutibilidade
 
-Uma boa prática é registrar, para cada experimento:
+- **Execução padrão:** seed fixa 20260916; mesma seed, parâmetros e versão do NetLogo reproduzem a trajetória.
+- **Comparação de cenários:** `compare-scenarios` roda os três cenários com a mesma seed, mesmo número de municípios e mesma rede gerada, imprime risco final, pico de risco, dano final, cascatas, estrutura da rede e taxa de eventos/mês, e ao final restaura o cenário selecionado e reinicializa o modelo. Nenhum cenário é declarado preferido.
+- **Replicações:** `replication-test N` executa N trajetórias completas de 60 meses com seeds 20260916 + índice da replicação e imprime uma linha por corrida (seed, risco sistêmico, pico, dano, cascatas, grau médio e densidade da rede). Use a distribuição entre replicações (média, mediana, dispersão), nunca uma corrida única, como evidência.
+- **Experimentos sugeridos:** variar um parâmetro por vez mantendo seed e rede; comparar presets baseline × calibrado; rede esparsa (densidade 1) × densa (10); sensibilidade a cascatas baixa × alta; estresse climático extremo (aquecimento e El Niño altos, adaptação baixa).
+- **Registro de experimento:** anote versão do modelo e do NetLogo, preset/sliders, cenário, seed, número de municípios e métricas finais e de pico.
 
-- versão do modelo;
-- versão do NetLogo;
-- parâmetros dos sliders;
-- seed;
-- número de agentes;
-- métricas finais;
-- picos observados.
+## 11. Verificação e validação
 
-A recomendação metodológica é separar claramente:
+Verificado por construção e inspeção do código: saídas limitadas a 0–100; reprodutibilidade por seed; comparação de cenários sob condições iniciais idênticas; métricas de rede medidas do grafo gerado, não do parâmetro de controle; contadores de cascata separados entre tick atual e acumulado.
 
-1. **dados observados**;
-2. **normalização ou transformação dos dados**;
-3. **parâmetros do modelo**;
-4. **hipóteses assumidas**.
+A calibração da v2.5.0 ancora dois parâmetros de entrada em observações de 2026; ela **não** é validação preditiva. Não há ajuste a séries municipais, validação fora da amostra nem quantificação de incerteza dos parâmetros. O desenho de backtest contra as secas observadas de agosto–novembro de 2026 (CEMADEN) é proposto na Parte 7 da série e ainda não foi executado como validação formal.
 
-## EXTENSÕES FUTURAS
+## 12. Limitações
 
-### Integração GIS
+- Municípios sintéticos em faixas regionais abstratas; sem geografia, população ou economia reais.
+- Rede aleatória não direcionada; `dependency-weight` registrado e não utilizado; sem fluxos observados de água, energia, alimentos ou comércio.
+- Sensibilidades, fatores regionais, pesos setoriais e limiares de cascata são hipóteses estilizadas, não estimativas empíricas.
+- Adaptação uniforme entre municípios; sem decisão adaptativa dos agentes nem alocação dinâmica de investimento.
+- Hazard normalizado sem unidade física; sazonalidade e deriva temporal são imposições experimentais.
+- Resultados são comparativos entre cenários e parâmetros, não previsões para municípios ou anos específicos.
 
-Substituir as faixas abstratas por limites municipais reais utilizando a extensão `GIS` do NetLogo.
+Extensões naturais: GIS municipal real, rede direcionada com fluxos observados, índice municipal de adaptação (AdaptaBrasil), limiares empíricos de cascata, análise de sensibilidade global e validação contra eventos históricos.
 
-### Calibração empírica
+## 13. Histórico de versões
 
-Substituir as sensibilidades sintéticas por indicadores observacionais e séries históricas de fontes apropriadas, mantendo rastreabilidade entre dado, transformação e parâmetro.
+- **2.0** — Reprodutibilidade e verificação numérica: seed fixa, redução de saturação do hazard, sazonalidade e crescimento temporal moderados, distribuições iniciais mais estreitas, memória de cascata com decaimento, picos de risco/dano, `replication-test`.
+- **2.1** — Métricas formais de experimento: reporters `metric-*` (seed, cascatas, rede) para BehaviorSpace e execução automatizada.
+- **2.4.0** — Release arquivada no Zenodo (DOI 10.5281/zenodo.22880430), com os defaults baseline (El Niño 55, desmatamento 35; hazard 53,3).
+- **2.5.0** — Edição calibrada 2026: defaults de El Niño 90 e desmatamento 20 (hazard 57,3), botões de preset baseline/calibrado, interface harmonizada e esta documentação ODD. Lógica do modelo inalterada em relação à v2.4.0.
 
-### Rede direcional
+## 14. Referências
 
-Transformar `dependencies` em fluxos direcionais para representar separadamente água, energia, alimentos, logística e cadeias de suprimentos.
-
-### Alocação dinâmica
-
-Permitir que os agentes alterem investimentos de adaptação em resposta ao dano e ao risco observados.
-
-### Monte Carlo e validação
-
-Automatizar replicações, intervalos de incerteza, análise de sensibilidade e validação contra eventos históricos.
-
-## FUNCIONALIDADES DO NETLOGO UTILIZADAS
-
-- divisão espacial por `pxcor`;
-- criação de agentes com `breed`;
-- rede com `undirected-link-breed`;
-- `link-neighbors` para propagação topológica;
-- `mean [local-risk] of link-neighbors`;
-- sazonalidade trigonométrica com `sin`;
-- `random-seed` para reprodutibilidade;
-- métricas agregadas com `mean`, `count` e `sum`;
-- visualização dinâmica por estado de risco.
-
-## MODELOS RELACIONADOS
-
-Os conceitos utilizados têm relação metodológica com modelos de:
-
-- transmissão em redes e epidemias;
-- falhas em cascata de redes de infraestrutura;
-- sistemas complexos;
-- modelos de uso do solo e recursos;
-- abordagens de nexo Água–Energia–Alimentos.
-
-## REFERÊNCIAS METODOLÓGICAS E CRÉDITOS
-
-- **Grimm et al. (2006, 2010)** — ODD Protocol e sua atualização metodológica para descrição e replicabilidade de modelos baseados em agentes.
-- Conceitos de **Agent-Based Modeling**, **Complex Network Theory**, **Water–Energy–Food Nexus**, **climate risk stress testing** e **cascading failures**.
-
-Este modelo foi concebido como um ambiente experimental para análise de hipóteses. A versão atual prioriza reprodutibilidade e comportamento controlado; uma versão empiricamente calibrada exigirá dados observacionais, validação e quantificação explícita das incertezas.
+- Grimm, V. et al. (2006). A standard protocol for describing individual-based and agent-based models. *Ecological Modelling*, 198, 115–126.
+- Grimm, V. et al. (2010). The ODD protocol: a review and first update. *Ecological Modelling*, 221, 2760–2768.
+- NOAA/Climate Prediction Center (2026). ENSO Diagnostic Discussion e índice RONI (Relative Oceanic Niño Index), trimestre set–nov/2026.
+- INPE (2026). PRODES Amazônia e Cerrado 2026; DETER, alertas de desmatamento.
+- CEMADEN/MCTI (2026). *Monitoramento de Secas e Impactos no Brasil* — agosto/2026 e novembro/2026 (seção E, impactos em áreas agroprodutivas).
+- ANA / SP Águas (2026). Monitoramento do Sistema Cantareira e faixas operacionais (Resolução Conjunta ANA/DAEE 925/2017).
+- IBGE (2022). Censo Demográfico 2022 — urbanização.
+- Chavatte, J. C. *Climate Stress Test — Brazil 2026–2030*, v2.4.0. Zenodo. DOI: 10.5281/zenodo.22880430.
+- Chavatte, J. C. (2026). Do sintético ao real: calibrando o Climate Stress Test — Brazil 2026–2030 com os dados observados de 2026. *Além do Sensacionalismo*, Parte 7, blog IAUniverse.
 ]]></info>
   <turtleShapes>
     <shape name="default" rotatable="true" editableColorIndex="0">
