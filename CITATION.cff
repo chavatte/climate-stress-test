@@ -29,7 +29,7 @@ keywords:
 license: MIT
 repository-code: "https://github.com/chavatte/climate-stress-test"
 url: "https://home.chavatte.dpdns.org/projects/climate-stress-test"
-doi: "10.5281/zenodo.22836683"
+doi: "10.5281/zenodo.22836682"
 references:
   - type: article
     authors:

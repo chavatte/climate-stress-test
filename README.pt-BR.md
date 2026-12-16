@@ -34,7 +34,7 @@ _____________|','   ///_/-------------/   |                 \_/_________________
 >
 > Calibração documentada em Chavatte (2026), *Do sintético ao real: calibrando o Climate Stress Test — Brazil 2026–2030 com os dados observados de 2026*, Zenodo, DOI [10.5281/zenodo.25293865](https://doi.org/10.5281/zenodo.25293865) (Além do Sensacionalismo — Parte 7).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22836683.svg)](https://doi.org/10.5281/zenodo.22836683)  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22836682.svg)](https://doi.org/10.5281/zenodo.22836682)  
 [![NetLogo](https://img.shields.io/badge/NetLogo-7.x-4E9F3D.svg)](https://ccl.northwestern.edu/netlogo/)  
 ![Model](https://img.shields.io/badge/Model-Agent--Based%20Model-2563EB.svg)  
 ![Version](https://img.shields.io/badge/version-2.5.0-0f172a.svg)  
@@ -45,7 +45,7 @@ _____________|','   ///_/-------------/   |                 \_/_________________
 
 ## DOI
 
-**Zenodo DOI:** 10.5281/zenodo.22836683
+**Zenodo DOI:** 10.5281/zenodo.22836682
 
 ---
 
@@ -543,7 +543,7 @@ Se você utilizar ou analisar este modelo em pesquisas acadêmicas, cite esta ve
 
 Artigo de calibração: **Chavatte, João Carlos. (2026). *Do sintético ao real: calibrando o Climate Stress Test — Brazil 2026–2030 com os dados observados de 2026*. Zenodo. DOI: 10.5281/zenodo.25293865.**
 
-**DOI:** 10.5281/zenodo.22836683
+**DOI:** 10.5281/zenodo.22836682
 
 O registro em formato legível por máquina está disponível no arquivo `CITATION.cff`.
 
